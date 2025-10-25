@@ -1,6 +1,6 @@
 /*
  * ═══════════════════════════════════════════════════════════════════════════
- * 🎯 APP COMPONENT - Main Application Router
+ * 🎯 APP COMPONENT - Main Application Router - Rakshith version
  * ═══════════════════════════════════════════════════════════════════════════
  *
  * 🎯 PURPOSE: Sets up routing for the entire application and implements
