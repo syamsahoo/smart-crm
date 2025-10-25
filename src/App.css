@@ -1,38 +1,283 @@
-.App {
-  text-align: center;
+/*
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 🎨 APP.CSS - Global Styles & Utilities
+ * ═══════════════════════════════════════════════════════════════════════════
+ *
+ * 🎯 PURPOSE: Contains global CSS styles that apply across the entire app
+ *
+ * 💡 WHY GLOBAL STYLES?: Some styles need to be consistent everywhere:
+ *    • CSS reset (remove browser defaults)
+ *    • Typography (fonts, text rendering)
+ *    • Utility classes (reusable styles)
+ *    • Interactive states (hover, focus, active)
+ *
+ * 📦 WHAT'S INSIDE:
+ *    1. CSS Reset - Normalizes styles across browsers
+ *    2. Typography - Font settings for entire app
+ *    3. Responsive Design - Mobile-friendly adjustments
+ *    4. Interactive States - Hover, focus, active effects
+ *    5. Animation Utilities - Smooth transitions
+ *
+ * 🔗 USED BY: All components in the application
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🔧 CSS RESET - Remove browser defaults and set consistent box-sizing
+   ═══════════════════════════════════════════════════════════════════════════
+
+   💡 WHY RESET CSS?:
+      • Different browsers have different default styles
+      • Margins and paddings vary between browsers
+      • Without reset, your app looks different in Chrome vs Firefox
+
+   ⚙️ WHAT THIS DOES:
+      • Removes all default margins and paddings
+      • Sets box-sizing: border-box (includes padding in width calculation)
+      • Creates a clean, consistent starting point for all elements
+*/
+* {
+  margin: 0;           /* 🧹 Remove default margins */
+  padding: 0;          /* 🧹 Remove default paddings */
+  box-sizing: border-box;  /* 📦 Include padding/border in width/height */
+
+  /* 💡 TIP: Without border-box, a 100px wide div + 10px padding = 120px total!
+     With border-box: 100px wide div + 10px padding = still 100px total ✨ */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ═══════════════════════════════════════════════════════════════════════════
+   📝 TYPOGRAPHY - Set default font for entire app
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🎯 FONT STACK EXPLAINED:
+      • -apple-system → Uses San Francisco font on macOS/iOS
+      • BlinkMacSystemFont → Uses system font on macOS Chrome
+      • 'Segoe UI' → Windows system font
+      • 'Roboto' → Android system font
+      • 'Oxygen', 'Ubuntu', 'Cantarell' → Linux system fonts
+      • 'Fira Sans', 'Droid Sans' → Fallback fonts
+      • 'Helvetica Neue' → Classic Apple font
+      • sans-serif → Generic fallback if all else fails
+
+   💡 WHY SYSTEM FONTS?:
+      • Native look and feel on each platform
+      • No font download (faster page load!)
+      • Better performance (fonts already cached)
+      • Users see familiar, readable text
+*/
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+
+  /* 🎨 Font smoothing for crisper text rendering */
+  -webkit-font-smoothing: antialiased;      /* ✨ Smooths fonts on macOS/iOS */
+  -moz-osx-font-smoothing: grayscale;       /* ✨ Smooths fonts on macOS Firefox */
+
+  /* 💡 TIP: These properties make text look sharper and more readable,
+     especially on high-DPI displays (Retina, 4K, etc.) */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* ═══════════════════════════════════════════════════════════════════════════
+   📱 RESPONSIVE DESIGN - Mobile-friendly adjustments
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🎯 BREAKPOINT: 768px (typical tablet/mobile boundary)
+
+   💡 WHY 768px?:
+      • Standard iPad width in portrait mode
+      • Common breakpoint used across web
+      • Below this = mobile, above = tablet/desktop
+
+   ⚙️ WHAT THIS DOES:
+      • On mobile: form-row grid becomes single column
+      • Improves usability on small screens
+      • Prevents horizontal scrolling
+*/
+@media (max-width: 768px) {
+  /* 📱 Mobile: Stack form fields vertically */
+  .form-row {
+    grid-template-columns: 1fr !important;  /* 📏 Single column on mobile */
+
+    /* 💡 TIP: !important overrides inline styles from JS
+       Usually avoid !important, but here it ensures mobile layout works */
   }
+
+  /* 💡 ADD MORE MOBILE STYLES HERE as needed:
+     • Smaller font sizes
+     • Adjusted padding/margins
+     • Hidden/collapsed navigation
+     • Simplified layouts
+  */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎬 BUTTON INTERACTIVE STATES - Hover, active, disabled effects
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🎯 PURPOSE: Make buttons feel responsive and interactive
+
+   💡 STATE SEQUENCE:
+      1. Default → Button at rest
+      2. Hover → Cursor over button (not clicked yet)
+      3. Active → Button being pressed down
+      4. Disabled → Button cannot be clicked
+*/
+
+/* ───────────────────────────────────────────────────────────────────────────
+   🎯 HOVER STATE - When mouse is over button
+   ─────────────────────────────────────────────────────────────────────────── */
+button:hover:not(:disabled) {
+  opacity: 0.9;  /* ✨ Slightly transparent (more subdued) */
+  transform: translateY(-1px);  /* ⬆️ Lift button up 1px */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);  /* ✨ Add depth shadow */
+
+  /* 💡 EFFECT: Button "lifts" when you hover over it, feeling clickable */
+
+  /* ⚠️ :not(:disabled) ensures these effects only apply to enabled buttons */
 }
 
-.App-link {
-  color: #61dafb;
+/* ───────────────────────────────────────────────────────────────────────────
+   👆 ACTIVE STATE - When button is being pressed
+   ─────────────────────────────────────────────────────────────────────────── */
+button:active:not(:disabled) {
+  transform: translateY(0);  /* ⬇️ Return to original position */
+
+  /* 💡 EFFECT: Button "pushes down" when clicked, like a physical button */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ───────────────────────────────────────────────────────────────────────────
+   🚫 DISABLED STATE - When button cannot be clicked
+   ─────────────────────────────────────────────────────────────────────────── */
+button:disabled {
+  opacity: 0.6;  /* 🌫️ Faded appearance */
+  cursor: not-allowed;  /* 🚫 Shows "no" cursor icon */
+
+  /* 💡 EFFECT: User immediately sees button is unavailable */
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ✏️ INPUT FOCUS STATES - Highlight active form fields
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🎯 PURPOSE: Show users which field they're currently typing in
+
+   💡 WHY IMPORTANT?:
+      • Accessibility (keyboard navigation)
+      • Visual feedback (user knows where they are)
+      • Professional appearance
+*/
+input:focus {
+  outline: none;  /* 🚫 Remove default browser outline (often ugly) */
+  border-color: #1976d2 !important;  /* 🔵 Blue border matches app theme */
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);  /* ✨ Glowing blue ring */
+
+  /* 💡 EFFECT: Input "glows" blue when focused, matching our app's color scheme
+
+     ⚠️ ACCESSIBILITY NOTE: We removed outline but added box-shadow!
+        Never remove outline without providing alternative focus indicator.
+        Screen reader users rely on focus states for navigation. */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🃏 CARD HOVER EFFECT - Lift cards on hover
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🎯 PURPOSE: Make user cards feel interactive and clickable
+
+   💡 CLASS NAME: .user-card (applied to card components)
+*/
+.user-card:hover {
+  transform: translateY(-4px);  /* ⬆️ Lift card up 4px */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);  /* ✨ Deeper shadow for depth */
+
+  /* 💡 EFFECT: Card "floats up" when hovered, suggesting it's interactive
+
+     💡 TIP: We lift 4px (more than button's 1px) because cards are larger
+        and need more dramatic effect to be noticeable. */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📚 LEARNING NOTES - CSS Best Practices
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🎓 CONCEPT 1: Universal Selector (*)
+      • Selects ALL elements
+      • Used for CSS reset
+      • Can impact performance if overused
+      • Best for global resets only
+
+   🎓 CONCEPT 2: Box-Sizing: Border-Box
+      • Traditional (content-box): width = content only
+      • Modern (border-box): width = content + padding + border
+      • Makes layouts MUCH easier to calculate
+      • Industry standard in modern CSS
+
+   🎓 CONCEPT 3: System Font Stack
+      • Uses fonts already on user's device
+      • Faster load times (no font download)
+      • Native look on each platform
+      • Fallback chain for compatibility
+
+   🎓 CONCEPT 4: Media Queries
+      • Conditional CSS based on screen size
+      • @media (max-width: 768px) = "if width ≤ 768px"
+      • @media (min-width: 769px) = "if width ≥ 769px"
+      • Mobile-first: start with mobile, add desktop styles
+      • Desktop-first: start with desktop, add mobile styles
+
+   🎓 CONCEPT 5: Pseudo-Classes
+      • :hover = mouse is over element
+      • :active = element is being clicked
+      • :focus = element has keyboard focus
+      • :disabled = form element is disabled
+      • :not(selector) = excludes matching elements
+
+   🎓 CONCEPT 6: CSS Transforms
+      • translateY(-4px) = move up 4 pixels
+      • translateX(10px) = move right 10 pixels
+      • scale(1.1) = grow by 10%
+      • rotate(45deg) = rotate 45 degrees
+      • Does NOT affect layout flow (better performance!)
+
+   🎓 CONCEPT 7: Box-Shadow
+      • Syntax: box-shadow: x y blur spread color
+      • 0 4px 12px rgba(0,0,0,0.15) explained:
+        - 0 = no horizontal offset
+        - 4px = 4px vertical offset (shadow below)
+        - 12px = 12px blur radius (soft edges)
+        - rgba(0,0,0,0.15) = black at 15% opacity
+      • Multiple shadows: separate with commas
+
+   🎓 CONCEPT 8: !important
+      • Overrides all other declarations
+      • Use sparingly (hard to override later)
+      • Valid uses: utilities, overriding inline styles
+      • Avoid for general styling (maintainability nightmare!)
+
+   💡 PRO TIP: CSS Custom Properties (Variables)
+      Consider adding these to make theme consistent:
+
+      :root {
+        --primary-color: #1976d2;
+        --danger-color: #f44336;
+        --success-color: #4caf50;
+        --spacing: 20px;
+      }
+
+      Then use: color: var(--primary-color);
+
+      Benefits:
+      • Change theme in one place
+      • Easier maintenance
+      • Can change via JavaScript
+
+   🎨 ACCESSIBILITY TIPS:
+      1. Always provide focus indicators (outline/box-shadow)
+      2. Ensure sufficient color contrast (4.5:1 minimum)
+      3. Don't rely solely on color (use icons too)
+      4. Test with keyboard navigation (Tab key)
+      5. Use semantic HTML elements
+
+   ═══════════════════════════════════════════════════════════════════════════
+ */
