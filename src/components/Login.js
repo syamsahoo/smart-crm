@@ -146,14 +146,7 @@ function Login() {
           {/* ─────────────────────────────────────────────────────────────────── */}
           {/* 🚀 SUBMIT BUTTON - Triggers login attempt */}
           {/* ─────────────────────────────────────────────────────────────────── */}
-          <button
-            type="submit"
-            style={styles.button}
-            disabled={loading}  // ⚠️ Prevent double-submission while loading
-          >
-            {loading ? 'Logging in...' : 'Login'}  {/* 🔄 Dynamic text */}
-          </button>
-
+          <button type="submit" style={styles.button} disabled={loading}> {loading ? 'Logging in...' : 'Login'} </button>
         </form>
       </div>
     </div>
